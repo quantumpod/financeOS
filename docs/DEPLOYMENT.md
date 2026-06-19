@@ -9,7 +9,7 @@
 7. Start locally with `npm run dev`.
 8. Deploy to Vercel from the `financeos-ai` directory.
 9. Set the same environment variables in Vercel.
-10. Run `npm run db:deploy` before promoting the deployment.
+10. Vercel runs `npm run build:vercel`, which validates the environment, applies pending migrations, upserts seed data, and then builds Next.js.
 11. Run `npm run validate:env:full` and follow `docs/PRODUCTION_RUNBOOK.md`.
 
 Webhook URLs:
@@ -25,7 +25,7 @@ Scheduled provider sync:
 Required Vercel build command (already configured in `vercel.json`):
 
 ```bash
-npm run build:production
+npm run build:vercel
 ```
 
 Health probes:

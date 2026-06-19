@@ -30,6 +30,6 @@ Provider boundaries:
 Operations:
 
 - `/api/health/live` identifies a running application instance.
-- `/api/health/ready` checks PostgreSQL and core configuration while exposing only boolean provider state.
+- `/api/health/ready` checks PostgreSQL connectivity, the migrated application schema, and core configuration while exposing only boolean provider state.
 - `instrumentation.ts` emits structured request errors for log drains and incident correlation.
 - Vercel builds use an environment gate and invoke the authenticated Plaid sync cron daily.

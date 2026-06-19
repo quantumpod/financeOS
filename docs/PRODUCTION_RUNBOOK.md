@@ -52,7 +52,7 @@ The Phase 5 migration adds a nullable mobile mutation key and a tenant-scoped un
 
 ## 4. Vercel release
 
-`vercel.json` runs `npm run build:production` and invokes Plaid synchronization daily at 12:00 UTC. Vercel sends `Authorization: Bearer $CRON_SECRET` when that secret is configured.
+`vercel.json` runs `npm run build:vercel`, which validates core configuration, applies pending Prisma migrations, upserts idempotent seed data, and builds Next.js. It also invokes Plaid synchronization daily at 12:00 UTC. Vercel sends `Authorization: Bearer $CRON_SECRET` when that secret is configured.
 
 After deployment:
 
@@ -61,7 +61,7 @@ GET /api/health/live   -> 200 live
 GET /api/health/ready  -> 200 ready
 ```
 
-The readiness response checks PostgreSQL and core configuration and reports provider availability without exposing secret values. Do not promote a deployment when readiness returns `503`.
+The readiness response checks PostgreSQL connectivity, the migrated application schema, and core configuration. It reports provider availability without exposing secret values. Do not promote a deployment when readiness returns `503`.
 
 ## 5. Provider activation order
 

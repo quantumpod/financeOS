@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "build:production": "npm run validate:env && npm run build",
+    "build:vercel": "npm run validate:env && npm run db:generate && npm run db:deploy && npm run db:seed && next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
