@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "FinanceOS",
+    "slug": "financeos-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "financeos",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.financeos.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "FinanceOS uses the camera to capture receipts and financial documents.",
+        "NSPhotoLibraryUsageDescription": "FinanceOS uses your photo library to import receipts and financial documents."
+      }
+    },
+    "android": {
+      "package": "com.financeos.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#08111F"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow FinanceOS to import receipts and financial documents.",
+          "cameraPermission": "Allow FinanceOS to capture receipts and financial documents."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2DD4BF",
+          "defaultChannel": "finance-alerts"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

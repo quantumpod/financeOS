@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --muted: 210 20% 94%;
+  --muted-foreground: 215 16% 42%;
+  --primary: 173 80% 32%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 218 36% 92%;
+  --secondary-foreground: 222 47% 11%;
+  --accent: 38 92% 50%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 24% 88%;
+  --input: 214 24% 88%;
+  --ring: 173 80% 32%;
+}
+
+.dark {
+  --background: 222 35% 8%;
+  --foreground: 210 40% 96%;
+  --card: 222 32% 12%;
+  --card-foreground: 210 40% 96%;
+  --muted: 220 24% 18%;
+  --muted-foreground: 215 20% 72%;
+  --primary: 173 78% 43%;
+  --primary-foreground: 222 47% 8%;
+  --secondary: 220 24% 18%;
+  --secondary-foreground: 210 40% 96%;
+  --accent: 38 92% 56%;
+  --accent-foreground: 222 47% 8%;
+  --destructive: 0 72% 56%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 24% 22%;
+  --input: 220 24% 22%;
+  --ring: 173 78% 43%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  min-height: 100%;
+  background: hsl(var(--background));
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(8, 145, 178, 0.10), transparent 34%),
+    linear-gradient(315deg, rgba(245, 158, 11, 0.10), transparent 28%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.glass-panel {
+  background: color-mix(in srgb, hsl(var(--card)) 82%, transparent);
+  border: 1px solid color-mix(in srgb, hsl(var(--border)) 72%, transparent);
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.10);
+  backdrop-filter: blur(18px);
+}
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
