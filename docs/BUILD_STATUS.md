@@ -1,6 +1,6 @@
 # FinanceOS Build Status
 
-Updated: June 18, 2026
+Updated: June 19, 2026
 
 ## Roadmap
 
@@ -11,6 +11,7 @@ Updated: June 18, 2026
 | 3 | AI Advisor, Document Intelligence, Financial Freedom Engine | Complete |
 | 4 | Expo React Native mobile app | Complete |
 | 5 | Production readiness, observability, deployment gates | Complete |
+| 6 | Production activation and live-provider verification | In progress |
 
 ## Phase 4 delivery
 
@@ -43,10 +44,23 @@ Updated: June 18, 2026
 - Expo web production export: passing.
 - Prisma migrations: four migrations, including the nullable Phase 5 expense idempotency key.
 
+## Phase 6 activation snapshot
+
+- Production deployment is live on Vercel and `kroxs.com` has a valid production-domain configuration.
+- `GET /api/health/live` and `GET /api/health/ready` return HTTP 200; database, schema, and core environment checks pass.
+- Production migrations and idempotent seed data run automatically through `npm run build:vercel`.
+- Existing financial data was assigned to the active Clerk organization for `almeidaalexis@gmail.com` and verified in PostgreSQL.
+- The web production dependency audit reports zero vulnerabilities after overriding Next's transitive PostCSS copy to the patched direct version.
+- Web TypeScript, lint, 35 unit tests, and the optimized Next.js build pass after the dependency remediation.
+- Clerk production conversion is intentionally deferred; the deployed app continues to use the current Clerk development instance.
+- Stripe, Plaid, OpenAI, and Supabase remain disabled until their account credentials are provisioned in Vercel.
+- Mobile type checking passes. Expo export and device release verification remain deferred with Clerk/EAS activation.
+- The mobile production audit still contains transitive Expo ecosystem findings without a compatible automated fix; do not use `npm audit fix --force`.
+
 ## External configuration still required
 
-The code paths are complete, but live-provider testing requires credentials for Clerk, Stripe, Plaid, Supabase, OpenAI, and EAS. The local web app currently uses local authentication mode; mobile production sessions require Clerk mode and Clerk Native API enabled.
+The code paths are complete, but live-provider testing still requires credentials for Stripe, Plaid, Supabase, OpenAI, and EAS. Clerk production conversion is deferred by product decision; mobile production sessions will require Clerk mode and Clerk Native API when that work resumes.
 
 ## Next milestone
 
-Production activation: provision provider credentials, triage dependency audit findings, execute the release runbook, connect EAS, run physical-device smoke tests, and submit signed iOS/Android builds.
+Complete Phase 6 by provisioning one provider at a time, re-running readiness and provider-specific smoke tests, connecting EAS, testing physical devices, and submitting signed iOS/Android builds.
